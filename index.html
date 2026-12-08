@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-р анги Тоглоом — математик, физик</title>
+<meta name="claude:search" content="7-р ангийн математик, физикийн хичээлийг дарааллаар нь давтаж эзэмших тоглоом. Онол уншиж, бодлого бодож, 80%-иас дээш авбал дараагийн үе шат нээгдэнэ. Алдаагаа давтаж, цагтай шалгалт өгнө.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<style>
+:root{--font:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Noto Sans",sans-serif;--bg:#f6f3ec;--card:#fff;--ink:#1c2420;--muted:#6a746e;--line:#e3ded2;--green:#1f6b4a;--gold:#d9a21b;--red:#c0392b;--soft:#eaf5ef}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.45}
+body{min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.top{position:sticky;top:0;z-index:5;background:#1d3b2f;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
+.top h1{font-size:17px;margin:0;flex:1}
+.chip{background:rgba(255,255,255,.14);padding:4px 10px;border-radius:99px;font-size:13px;white-space:nowrap}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.nav button{background:none;border:0;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;min-width:56px}
+.nav .ic{font-size:20px}.nav button.on{color:var(--green);font-weight:700}
+h2{font-size:20px;margin:6px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(20,30,25,.08);padding:14px;margin-bottom:12px}
+.muted{color:var(--muted);font-size:13px}
+.btn{background:var(--green);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:16px;width:100%;margin-top:8px}
+.btn.sec{background:#fff;color:var(--green);border:2px solid var(--green)}
+.btn.gold{background:var(--gold);color:#2a1d00}
+.btn[disabled]{opacity:.45;cursor:default}
+.grow{flex:1;min-width:0}
+.bar{height:10px;background:#e8e3d6;border-radius:99px;overflow:hidden;margin:6px 0}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#2e8b57,#d9a21b)}
+.big{width:54px;height:54px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;flex:none}
+.item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.item.done{border-color:var(--gold)}.item.next{border-color:var(--green);background:var(--soft)}.item.lock{opacity:.5}
+.st{color:var(--gold);white-space:nowrap}
+.q{font-size:20px;text-align:center;margin:8px 0;font-weight:600;overflow-wrap:anywhere}
+.fig{text-align:center;margin:8px 0}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;font-size:18px;text-align:left}
+.opt.ok{border-color:#2e8b57;background:#e5f5ec}.opt.bad{border-color:var(--red);background:#fbeae8}
+.hud{display:flex;justify-content:space-between;gap:8px;font-weight:700;margin-bottom:6px;font-size:14px}
+.big-num{font-size:44px;font-weight:800;text-align:center}
+.theory{background:#eef4fb;border:1px solid #c9dcef;border-radius:12px;padding:10px 12px;margin-top:10px;white-space:pre-line;font-size:15px;line-height:1.6}
+summary{cursor:pointer;color:var(--green);font-weight:600;margin-top:8px}
+.link{background:none;border:0;color:var(--green);text-decoration:underline;padding:4px;font-size:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:10px;padding:8px;font:12px monospace}
+</style>
+</head>
+<body>
+<div class="top"><h1>🎒 7-р анги Тоглоом</h1><span class="chip" id="xp">⭐ 0</span><span class="chip" id="streak">🔥 0</span></div>
+<div class="wrap" id="app"></div>
+<div class="nav" id="nav">
+ <button data-t="map" class="on"><span class="ic">🗺️</span>Хичээл</button>
+ <button data-t="review"><span class="ic">🔁</span>Давтлага</button>
+ <button data-t="exam"><span class="ic">⏱️</span>Шалгалт</button>
+ <button data-t="book"><span class="ic">📘</span>Онол</button>
+ <button data-t="me"><span class="ic">🏆</span>Явц</button>
+</div>
+<script src="math.js"></script>
+<script src="phys.js"></script>
+<script>
+"use strict";
+const $=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f;};
+const PASS=80, LEN=10;
+
+const BANK={};
+const SUB={math:{name:"Математик",ic:"∑",units:MATH},phys:{name:"Физик",ic:"⚛",units:PHYS}};
+for(const k in SUB)SUB[k].units.forEach((u,i)=>{u.ids=u.g.map(([s,gen],j)=>{const id=k+"."+i+"."+j;BANK[id]={gen,th:u.th[s]};return id;});});
+
+function build(id){
+  const b=BANK[id],x=b.gen();
+  const w=SH([...new Set(x.wrongs)].filter(o=>o!==x.answer)).slice(0,3);
+  return {id,text:x.text,ex:x.ex,fig:x.fig,th:b.th,answer:x.answer,opts:SH([x.answer,...w])};
+}
+/* n асуулт: бодлогын төрөл бүрийг ээлжлэн, давхцахгүйгээр */
+function make(ids,n){
+  const out=[],seen=new Set();let pool=[];
+  for(let t=0;out.length<n&&t<n*12;t++){
+    if(!pool.length)pool=SH(ids);
+    const q=build(pool.pop()),key=q.text+q.answer+(q.fig||"");
+    if(!seen.has(key)){seen.add(key);out.push(q);}
+  }
+  return out;
+}
+
+const KEY="angi7_game_v1";
+const fresh=()=>({xp:0,best:{},srs:{},exam:{},days:[],open:false});
+let S=fresh();
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.best)S=Object.assign(fresh(),o);}catch(e){}
+const dayKey=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+function streak(){const d=new Date();if(!S.days.includes(dayKey(d)))d.setDate(d.getDate()-1);let n=0;while(S.days.includes(dayKey(d))){n++;d.setDate(d.getDate()-1);}return n;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}paint();}
+function paint(){document.getElementById("xp").textContent="⭐ "+S.xp;document.getElementById("streak").textContent="🔥 "+streak();}
+function addXp(n){S.xp+=n;const t=dayKey(new Date());if(!S.days.includes(t))S.days.push(t);save();}
+const DAYS=[0,1,3,7,16,35];
+/* алдсан төрөл л давтлагад орно */
+function mark(id,ok){let r=S.srs[id];if(!r&&ok)return;r=r||{b:0};r.b=ok?r.b+1:0;if(r.b>5)delete S.srs[id];else{r.d=Date.now()+DAYS[r.b]*86400000;S.srs[id]=r;}save();}
+const due=()=>Object.keys(S.srs).filter(id=>BANK[id]&&S.srs[id].d<=Date.now());
+
+const passed=(k,i)=>(S.best[k+":"+i]||0)>=PASS;
+const unlocked=(k,i)=>S.open||i===0||passed(k,i-1)||passed(k,i);
+const starN=p=>p>=100?3:p>=90?2:p>=PASS?1:0;
+const stars=n=>"★".repeat(n)+"☆".repeat(3-n);
+const done=k=>SUB[k].units.filter((u,i)=>passed(k,i)).length;
+const RANK=[[0,"Шинэ суралцагч"],[300,"Хичээнгүй"],[900,"Бодлогочин"],[2000,"Мэргэн"],[4000,"Аварга"]];
+const rank=()=>RANK.filter(r=>S.xp>=r[0]).pop()[1];
+
+let Q=null;
+function stopQuiz(){if(Q&&Q.timer)clearInterval(Q.timer);Q=null;}
+function go(t){
+  stopQuiz();window.scrollTo(0,0);
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  ({map:vMap,review:vReview,exam:vExam,book:vBook,me:vMe})[t]();
+}
+document.getElementById("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.t);};
+
+function vMap(){
+  let h="";
+  for(const k in SUB){const s=SUB[k],d=done(k);
+    h+=`<button class="item" data-k="${k}"><span class="big">${s.ic}</span><span class="grow"><b>${s.name}</b><div class="bar"><i style="width:${d/s.units.length*100}%"></i></div><span class="muted">Эзэмшсэн ${d}/${s.units.length}</span></span></button>`;}
+  h+=`<div class="card"><b>Яаж тоглох вэ?</b><div class="muted">1. Онолоо унш.\n2. ${LEN} бодлого бод. ${PASS}%-иас дээш авбал дараагийн үе шат нээгдэнэ.\n3. Алдсан төрлөө «Давтлага» хэсэгт дахин бод.\n4. Эцэст нь «Шалгалт» өгч өөрийгөө сорь.</div></div>`.replace(/\n/g,"<br>");
+  $.innerHTML=h;
+  $.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>vSubject(b.dataset.k));
+}
+function vSubject(k){
+  const s=SUB[k];stopQuiz();window.scrollTo(0,0);
+  const next=s.units.findIndex((u,i)=>!passed(k,i));
+  $.innerHTML=`<button class="link" id="back">← Хичээлүүд</button><h2>${s.name}</h2>`+
+   s.units.map((u,i)=>{const p=S.best[k+":"+i],o=unlocked(k,i);return `<button class="item ${passed(k,i)?"done":i===next?"next":""} ${o?"":"lock"}" data-i="${i}" ${o?"":"disabled"}><b class="muted">${i+1}</b><span class="grow">${esc(u.t)}<div class="muted">${o?(p!=null?"Хамгийн сайн "+p+"%":"Эхлээгүй"):"Өмнөх үе шатыг давбал нээгдэнэ"}</div></span><span class="st">${o?stars(starN(p||0)):"🔒"}</span></button>`;}).join("");
+  on("back",()=>go("map"));
+  $.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>unit(k,+b.dataset.i));
+}
+const thHtml=t=>`<div class="theory"><b>📘 ${esc(t[0])}</b>\n${esc(t[1])}</div>`;
+function unit(k,i){
+  const u=SUB[k].units[i];window.scrollTo(0,0);
+  $.innerHTML=`<button class="link" id="back">← ${SUB[k].name}</button><h2>${i+1}. ${esc(u.t)}</h2>
+  <div class="card"><b>Эхлээд онолоо уншаарай</b>${u.th.map(thHtml).join("")}<button class="btn" id="go">▶ Дасгал эхлэх (${LEN} бодлого)</button></div>`;
+  on("back",()=>vSubject(k));on("go",()=>stage(k,i));
+}
+function stage(k,i){
+  const u=SUB[k].units[i];
+  run({title:u.t,qs:make(u.ids,LEN),back:()=>vSubject(k),done:r=>{
+    const p=Math.round(r.right/r.total*100),key=k+":"+i,was=passed(k,i),ok=p>=PASS,last=i===SUB[k].units.length-1;
+    S.best[key]=Math.max(S.best[key]||0,p);addXp(r.right*10+(ok&&!was?50:0));
+    const msg=ok?(last?"🏆 Энэ хичээлийн сүүлийн үе шатыг давлаа!":"🎉 Давлаа! Дараагийн үе шат нээлттэй."):`Дахиад жаахан! ${PASS}% хүрвэл дараагийнх нээгдэнэ. Онолоо дахин уншаарай.`;
+    result(r,`<div class="big-num st">${stars(starN(p))}</div><p style="text-align:center">${msg}</p>`,()=>stage(k,i),()=>vSubject(k),ok&&!last?()=>unit(k,i+1):null,ok?null:()=>unit(k,i));
+  }});
+}
+
+function run(cfg){
+  stopQuiz();Q={cfg,i:0,right:0,wrong:[]};
+  if(cfg.minutes){Q.end=Date.now()+cfg.minutes*60000;Q.timer=setInterval(tick,1000);}
+  show();
+}
+function tick(){
+  if(!Q||!Q.end)return;const l=Math.max(0,Q.end-Date.now()),e=document.getElementById("tm");
+  if(e)e.textContent="⏱ "+Math.floor(l/60000)+":"+String(Math.floor(l/1000)%60).padStart(2,"0");
+  if(!l)finish();
+}
+function show(){
+  const q=Q.cfg.qs[Q.i];if(!q)return finish();window.scrollTo(0,0);
+  $.innerHTML=`<button class="link" id="quit">✕ Гарах</button><div class="hud"><span>${esc(Q.cfg.title)}</span><span id="tm"></span><span>${Q.i+1}/${Q.cfg.qs.length}</span></div>
+  <div class="bar"><i style="width:${Q.i/Q.cfg.qs.length*100}%"></i></div>
+  <div class="card"><div class="q">${esc(q.text)}</div>${q.fig?`<div class="fig">${q.fig}</div>`:""}
+  <div class="opts">${q.opts.map((o,n)=>`<button class="opt" data-n="${n}">${"АБВГ"[n]}. ${esc(o)}</button>`).join("")}</div></div><div id="fb"></div>`;
+  tick();const back=Q.cfg.back;on("quit",()=>{stopQuiz();back();});
+  $.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.n));
+}
+function pick(n){
+  const q=Q.cfg.qs[Q.i],ok=q.opts[n]===q.answer,btns=[...$.querySelectorAll(".opt")];
+  btns.forEach(b=>b.disabled=true);
+  if(ok)Q.right++;else Q.wrong.push(q);
+  mark(q.id,ok);
+  if(Q.cfg.exam){Q.i++;return show();}
+  btns[n].classList.add(ok?"ok":"bad");btns[q.opts.indexOf(q.answer)].classList.add("ok");
+  const fb=document.getElementById("fb");
+  fb.innerHTML=`<div class="card"><b>${ok?"✅ Зөв!":"❌ Буруу"}</b>${ok?"":`<div>Зөв хариулт: <b>${esc(q.answer)}</b></div>`}<div>${esc(q.ex)}</div>${ok?`<details><summary>📘 Онол үзэх</summary>${thHtml(q.th)}</details>`:thHtml(q.th)}</div><button class="btn" id="nx">Үргэлжлүүлэх →</button>`;
+  on("nx",()=>{Q.i++;show();});fb.scrollIntoView({block:"nearest"});
+}
+function finish(){
+  const q=Q;stopQuiz();
+  const skipped=q.cfg.qs.slice(q.i);skipped.forEach(x=>mark(x.id,false));
+  q.cfg.done({right:q.right,total:q.cfg.qs.length,wrong:q.wrong.concat(skipped)});
+}
+function result(r,extra,again,back,next,theory){
+  window.scrollTo(0,0);
+  $.innerHTML=`<div class="card">${extra}<div class="big-num">${r.right}/${r.total}</div>${next?`<button class="btn gold" id="next">Дараагийн үе шат →</button>`:""}${theory?`<button class="btn gold" id="th">📘 Онол унших</button>`:""}<button class="btn" id="ag">↻ Дахин (шинэ бодлогоор)</button><button class="btn sec" id="bk">Буцах</button></div>`+
+   (r.wrong.length?`<div class="card"><b>Алдсан бодлогууд</b><table class="tbl">${r.wrong.map(q=>`<tr><td>${esc(q.text)}${q.fig?`<div class="fig">${q.fig}</div>`:""}<div>✅ <b>${esc(q.answer)}</b></div><div class="muted">${esc(q.ex)}</div></td></tr>`).join("")}</table></div>`:"");
+  on("ag",again);on("bk",back);on("next",next);on("th",theory);
+}
+
+function vReview(){
+  const d=due();
+  $.innerHTML=`<h2>🔁 Давтлага</h2><div class="card"><div class="big-num">${d.length}</div><p class="muted">Алдсан бодлогын төрөл энд шинэ тоотой эргэж ирнэ. Зөв хариулах тусам 1 → 3 → 7 → 16 → 35 хоногийн дараа давтагдана.</p><button class="btn" id="go" ${d.length?"":"disabled"}>Давтаж эхлэх</button></div>`;
+  if(d.length)on("go",()=>run({title:"Давтлага",back:()=>go("review"),qs:SH(d).slice(0,15).map(build),done:r=>{addXp(r.right*10);result(r,"",()=>go("review"),()=>go("review"));}}));
+}
+
+/* математикийн шалгалт: анги дэвших шалгалтын 25 бодлогын бүтцээр */
+function findIds(){
+  const by=(i,j)=>"math."+i+"."+j, L=i=>MATH[i].g.length-1;
+  return [by(5,L(5)),by(0,0),by(0,2),by(0,4),by(0,L(0)),by(0,L(0)-1),by(1,0),by(1,3),by(1,1),by(1,2),by(1,0),by(1,4),by(2,1),by(2,3),by(10,0),by(20,0),by(10,1),by(11,2),by(15,2),by(0,3),by(1,1),by(6,1),by(2,4),by(2,2),by(10,3)];
+}
+const EX={
+  math:{t:"Математик · анги дэвших",n:25,min:40,qs:()=>findIds().map(build)},
+  phys:{t:"Физик · жилийн эцэс",n:22,min:25,qs:()=>SH(PHYS.flatMap(u=>make(u.ids,2))) },
+  mix:{t:"Математик · бүх сэдэв",n:22,min:35,qs:()=>SH(MATH.map(u=>build(P(u.ids))))}
+};
+function vExam(){
+  let h=`<h2>⏱️ Шалгалт</h2>`;
+  for(const k in EX){const e=EX[k],b=S.exam[k];h+=`<div class="card"><b>${e.t}</b><div class="muted">${e.n} бодлого · ${e.min} минут · хариу, тайлбар дараа нь${b!=null?` · хамгийн сайн <b>${b}%</b>`:""}</div><button class="btn gold" data-e="${k}">Эхлэх</button></div>`;}
+  $.innerHTML=h;
+  $.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>exam(b.dataset.e));
+}
+function exam(k){
+  const e=EX[k];
+  run({title:e.t,exam:true,minutes:e.min,back:()=>go("exam"),qs:e.qs(),done:r=>{
+    const p=Math.round(r.right/r.total*100);S.exam[k]=Math.max(S.exam[k]||0,p);addXp(r.right*10);
+    result(r,`<div class="big-num">${p}%</div>`,()=>exam(k),()=>go("exam"));
+  }});
+}
+function vBook(){
+  $.innerHTML=`<h2>📘 Онол, томьёо</h2>`+Object.values(SUB).map(s=>`<div class="card"><b>${s.name}</b>${s.units.map((u,i)=>`<details><summary>${i+1}. ${esc(u.t)}</summary>${u.th.map(thHtml).join("")}</details>`).join("")}</div>`).join("");
+}
+function vMe(){
+  $.innerHTML=`<h2>🏆 Миний явц</h2><div class="card"><table class="tbl"><tr><td>Цол</td><td><b>${rank()}</b></td></tr><tr><td>Нийт оноо</td><td><b>${S.xp}</b></td></tr><tr><td>Өдрийн цуврал</td><td><b>${streak()}</b></td></tr>${Object.keys(SUB).map(k=>`<tr><td>${SUB[k].name}: эзэмшсэн</td><td><b>${done(k)}/${SUB[k].units.length}</b></td></tr>`).join("")}${Object.keys(EX).map(k=>`<tr><td>${EX[k].t}</td><td>${S.exam[k]!=null?S.exam[k]+"%":"–"}</td></tr>`).join("")}</table></div>
+  ${Object.keys(SUB).map(k=>`<div class="card"><details><summary>${SUB[k].name}: сэдэв бүрийн дүн (эцэг эхэд)</summary><table class="tbl">${SUB[k].units.map((u,i)=>`<tr><td>${esc(u.t)}</td><td>${S.best[k+":"+i]!=null?S.best[k+":"+i]+"% "+(passed(k,i)?"✅":"⚠️"):"–"}</td></tr>`).join("")}</table></details></div>`).join("")}
+  <div class="card"><label><input type="checkbox" id="open" ${S.open?"checked":""}> Бүх үе шатыг нээх (ангид үзэж буй сэдэв рүү шууд орох)</label></div>
+  <div class="card"><b>Явцаа өөр төхөөрөмж рүү шилжүүлэх</b><textarea id="code" placeholder="Код энд гарна / буулгана"></textarea><button class="btn sec" id="exp">Код гаргах</button><button class="btn sec" id="imp">Оруулах</button><div class="muted" id="m"></div></div>`;
+  document.getElementById("open").onchange=e=>{S.open=e.target.checked;save();};
+  on("exp",()=>{const c=document.getElementById("code");c.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));c.select();});
+  on("imp",()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("code").value.trim()))));if(!o.best)throw 0;S=Object.assign(fresh(),o);save();vMe();}catch(e){document.getElementById("m").textContent="❌ Код буруу байна.";}});
+}
+paint();go("map");
+</script>
+</body>
+</html>
